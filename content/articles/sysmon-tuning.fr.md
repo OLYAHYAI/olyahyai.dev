@@ -18,7 +18,14 @@ Un TP Sysmon sur un serveur Windows Server 2022 du labo, avec Sysmon 15.22 (sch�
 - **Une action, un événement attendu** : chaque exercice (processus, connexion réseau, fichier, clé de registre, flux `Zone.Identifier`, clé `Run`) est rattaché à l'ID d'événement Sysmon qu'il doit produire.
 - **Tuning documenté** dans une seconde configuration : ajout des règles manquantes, une exclusion étroite, un événement désactivé.
 
-| Action | Événement observé | |---|---| | `cmd /c whoami`, `powershell Get-Date` | EID 1 : image, ligne de commande, parent, utilisateur | | Connexion HTTPS depuis PowerShell | EID 3 ; EID 22 absent avec la configuration de départ | | Création de fichiers | EID 11 | | Clé de registre créée puis modifiée | EID 12 et 13 | | Flux `Zone.Identifier` | EID 15 | | Clé `Run` ajoutée puis supprimée (T1547.001) | EID 13 puis EID 12 `DeleteValue` |
+| Action | Événement observé |
+|---|---|
+| `cmd /c whoami`, `powershell Get-Date` | EID 1 : image, ligne de commande, parent, utilisateur |
+| Connexion HTTPS depuis PowerShell | EID 3 ; EID 22 absent avec la configuration de départ |
+| Création de fichiers | EID 11 |
+| Clé de registre créée puis modifiée | EID 12 et 13 |
+| Flux `Zone.Identifier` | EID 15 |
+| Clé `Run` ajoutée puis supprimée (T1547.001) | EID 13 puis EID 12 `DeleteValue` |
 
 ## Ce que le test a révélé
 

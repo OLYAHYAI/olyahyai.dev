@@ -18,7 +18,14 @@ A Sysmon lab on a Windows Server 2022 machine in the homelab, running Sysmon 15.
 - **One action, one expected event**: each exercise (process, network connection, file, registry key, `Zone.Identifier` stream, `Run` key) is tied to the Sysmon event ID it should produce.
 - **Documented tuning** in a second configuration: missing rules added, one narrow exclusion, one event type disabled.
 
-| Action | Observed event | |---|---| | `cmd /c whoami`, `powershell Get-Date` | EID 1: image, command line, parent, user | | HTTPS connection from PowerShell | EID 3; EID 22 absent with the starting configuration | | File creation | EID 11 | | Registry key created then modified | EID 12 and 13 | | `Zone.Identifier` stream | EID 15 | | `Run` key added then removed (T1547.001) | EID 13 then EID 12 `DeleteValue` |
+| Action | Observed event |
+|---|---|
+| `cmd /c whoami`, `powershell Get-Date` | EID 1: image, command line, parent, user |
+| HTTPS connection from PowerShell | EID 3; EID 22 absent with the starting configuration |
+| File creation | EID 11 |
+| Registry key created then modified | EID 12 and 13 |
+| `Zone.Identifier` stream | EID 15 |
+| `Run` key added then removed (T1547.001) | EID 13 then EID 12 `DeleteValue` |
 
 ## What the test revealed
 
